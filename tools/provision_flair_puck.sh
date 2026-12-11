@@ -45,8 +45,8 @@ print(urllib.parse.urlencode({
 ' "$SSID" "$PASS" "$SERVER_URL" "$PORT")
 
 if [ "$MODE" = "--via-adb" ]; then
-  echo "Sending POST via connected Android device (adb)..."
-  adb shell "curl -sS -i --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded;charset=UTF-8' --data '$BODY' http://192.168.4.1/wifi/connect.cgi"
+  echo "Sending POST via connected Android device (adb over wlan0)..."
+  adb shell "curl --interface wlan0 -sS -i --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded;charset=UTF-8' --data '$BODY' http://192.168.4.1/wifi/connect.cgi"
 else
   echo "Sending POST directly from this machine..."
   curl -sS -i --max-time 10 -X POST \
