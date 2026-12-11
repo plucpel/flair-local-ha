@@ -1,0 +1,12 @@
+{
+  "domain": "flair_local",
+  "name": "Flair Local",
+  "codeowners": ["@plucpel"],
+  "config_flow": true,
+  "documentation": "https://github.com/plucpel/flair-local-ha",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/plucpel/flair-local-ha/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

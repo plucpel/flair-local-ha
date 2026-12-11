@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Flair Local Server",
+        "description": "Start an embedded plain-HTTP server for your Flair Gateway Puck. Provision your Puck via SoftAP (/wifi/connect.cgi) pointing server=http://<HA-IP> and this port.",
+        "data": {
+          "port": "Listen Port",
+          "gwt": "Gateway RF Network ID (gwt)"
+        }
+      }
+    },
+    "error": {
+      "port_in_use": "That TCP port is already in use on this host."
+    },
+    "abort": {
+      "already_configured": "A Flair Local server is already configured on that port."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Flair Local Options",
+        "data": {
+          "port": "Listen Port",
+          "gwt": "Gateway RF Network ID (gwt)"
+        }
+      }
+    }
+  }
+}
