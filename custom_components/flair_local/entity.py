@@ -28,17 +28,12 @@ def puck_device_info(puck: PuckState) -> DeviceInfo:
 
 def vent_device_info(hub: FlairLocalHub, vent: VentState) -> DeviceInfo:
     """Return DeviceInfo for a Flair Smart Vent."""
-    via_device = None
-    if hub.pucks:
-        first_puck_id = next(iter(hub.pucks))
-        via_device = (DOMAIN, first_puck_id)
     return DeviceInfo(
         identifiers={(DOMAIN, vent.device_id)},
         manufacturer="Flair",
         model=f"Smart Vent v{vent.mve}" if vent.mve else "Smart Vent (Local)",
         name=f"Flair Vent {vent.short_id}",
         sw_version=str(vent.fvs) if vent.fvs is not None else None,
-        via_device=via_device,
     )
 
 
